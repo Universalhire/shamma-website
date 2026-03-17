@@ -1,26 +1,240 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ── Dark mode (default + explicit preference) ── */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #282727;
+  --bg-secondary: #302f2f;
+  --fg: #efefef;
+  --fg-secondary: #a1a1aa;
+  --fg-muted: #71717a;
+  --fg-faint: #525252;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-subtle: rgba(255, 255, 255, 0.04);
+  --card: rgba(255, 255, 255, 0.04);
+  --card-hover: rgba(255, 255, 255, 0.08);
+  --accent: #efefef;
+  --accent-fg: #282727;
+  --brand: #f6a600;
+  --brand-light: #f6a600;
+  --brand-subtle: rgba(246, 166, 0, 0.10);
+  --mock-shell: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+  --mock-shell-alt: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.015));
+  --mock-surface: #f4f1eb;
+  --mock-surface-soft: #ece7df;
+  --mock-card: #fffdfa;
+  --mock-line: #d7d0c6;
+  --mock-dark: #232127;
+  --mock-dark-soft: #2d2a31;
+  --mock-dark-line: #59515f;
+}
+
+/* ── Light mode ── */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --bg: #ffffff;
+    --bg-secondary: #f5f5f5;
+    --fg: #111110;
+    --fg-secondary: #3f3f46;
+    --fg-muted: #71717a;
+    --fg-faint: #d4d4d8;
+    --border: rgba(0, 0, 0, 0.08);
+    --border-subtle: rgba(0, 0, 0, 0.04);
+    --card: rgba(0, 0, 0, 0.03);
+    --card-hover: rgba(0, 0, 0, 0.06);
+    --accent: #111110;
+    --accent-fg: #ffffff;
+    --brand: #f6a600;
+    --brand-light: #d48f00;
+    --brand-subtle: rgba(246, 166, 0, 0.10);
+    --mock-shell: linear-gradient(180deg, rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.02));
+    --mock-shell-alt: linear-gradient(180deg, rgba(0, 0, 0, 0.03), rgba(0, 0, 0, 0.015));
+    --mock-surface: #f4f1eb;
+    --mock-surface-soft: #ece7df;
+    --mock-card: #fffdfa;
+    --mock-line: #d7d0c6;
+    --mock-dark: #232127;
+    --mock-dark-soft: #2d2a31;
+    --mock-dark-line: #59515f;
+  }
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-bg: var(--bg);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-fg: var(--fg);
+  --color-fg-secondary: var(--fg-secondary);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-faint: var(--fg-faint);
+  --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
+  --color-card: var(--card);
+  --color-card-hover: var(--card-hover);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-brand: var(--brand);
+  --color-brand-light: var(--brand-light);
+  --color-brand-subtle: var(--brand-subtle);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+* { box-sizing: border-box; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection { background: var(--brand); color: #1a1a1a; }
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+}
+
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+.delay-5 { animation-delay: 0.5s; }
+
+/* Gradient text utility */
+.gradient-text {
+  background: linear-gradient(135deg, var(--fg) 0%, var(--fg-muted) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Subtle grid background */
+.grid-bg {
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Noise overlay for hero */
+.noise::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.mock-shell,
+.mock-shell-alt {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: 2rem;
+  box-shadow: 0 32px 120px rgba(0, 0, 0, 0.18);
+}
+
+.mock-shell {
+  background: var(--mock-shell);
+}
+
+.mock-shell-alt {
+  background: var(--mock-shell-alt);
+}
+
+.mock-shell::after,
+.mock-shell-alt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.24), transparent 85%);
+}
+
+.mock-window,
+.mock-window-dark {
+  border-radius: 1.5rem;
+}
+
+.mock-window {
+  background: var(--mock-surface);
+  border: 1px solid rgba(17, 17, 16, 0.07);
+  box-shadow: 0 18px 48px rgba(32, 28, 20, 0.08);
+}
+
+.mock-window-dark {
+  background: linear-gradient(180deg, var(--mock-dark), var(--mock-dark-soft));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.mock-dot,
+.mock-dot-dark,
+.mock-avatar,
+.mock-avatar-dark {
+  display: inline-block;
+  flex-shrink: 0;
+  border-radius: 999px;
+}
+
+.mock-dot,
+.mock-avatar {
+  background: rgba(17, 17, 16, 0.16);
+}
+
+.mock-dot-dark,
+.mock-avatar-dark {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.mock-dot,
+.mock-dot-dark {
+  width: 0.5rem;
+  height: 0.5rem;
+}
+
+.mock-avatar,
+.mock-avatar-dark {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.mock-line,
+.mock-line-dark {
+  height: 0.55rem;
+  border-radius: 999px;
+}
+
+.mock-line {
+  background: var(--mock-line);
+}
+
+.mock-line-dark {
+  background: var(--mock-dark-line);
+}
+
+.mock-chip {
+  display: flex;
+  min-height: 4rem;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.76);
+  padding: 0.875rem 1rem;
+  box-shadow: 0 16px 40px rgba(32, 28, 20, 0.08);
 }

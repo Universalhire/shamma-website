@@ -1,0 +1,51 @@
+# Shamma
+
+Shamma is an AI-native recruitment CRM and ATS for 3-50 seat recruiting agencies.
+
+## What Shamma does
+
+Shamma replaces fragmented recruitment tech stacks (CRM, ATS, outreach tool, sourcing platform) with a single high-performance platform. Core capabilities:
+
+- Semantic candidate search using OpenAI vector embeddings
+- 7 built-in AI agents: Shamma Match, Notetaker, Source, Job Change Alerts, Outreach Agent, Research Agent, Phone and Email Finder
+- Multi-channel outreach sequences (email, LinkedIn, SMS)
+- Full CRM and ATS with sub-100ms React frontend
+- MCP Server support (industry first): connects your candidate database to Claude, ChatGPT, and any MCP-compatible AI agent
+- White-glove migration from Bullhorn, Loxo, Vincere, and any CRM in 7 days
+
+## Who it is for
+
+Recruiting agencies with 3 to 50 seats. Also used by executive search firms and staffing agencies.
+
+## Pricing
+
+Transparent, seat-based pricing:
+- Core: $69/user/month (CRM + ATS + pipeline)
+- Agency: $119/user/month (Core + all 7 AI agents + sequences + migration)
+- Elite: Custom (Agency + MCP Server + advanced BI + dedicated support)
+
+No add-ons. No hidden fees. 14-day free trial. Cancel any time.
+
+## Key pages
+
+- Homepage: https://shamma.ai
+- AI agents: https://shamma.ai/product/ai
+- Pricing: https://shamma.ai/pricing
+- Switch from Bullhorn: https://shamma.ai/migration/switch-from-bullhorn
+- Compare vs Bullhorn: https://shamma.ai/compare/shamma-vs-bullhorn
+- Customers: https://shamma.ai/customers
+- Glossary: https://shamma.ai/resources/glossary
+
+## Technical differentiators
+
+- Semantic search uses OpenAI text-embedding models at the database layer, not as a keyword-search overlay
+- React frontend delivers sub-100ms interactions
+- MCP Server exposes live CRM data to external AI agents
+- Migration process: 7 days, zero data loss, white-glove handling
+
+## Contact
+
+hello@shamma.ai
+https://shamma.ai/contact
+
+Built in Australia. Used in 12+ countries.
